@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+rerun/
+# Keep benchmark-derived data and trained weights private until redistribution rights are checked.
+data/
+results/
+dashboard/AstroFD_Mission_Control.html
+validation/checkpoint_replay.csv
+validation/recomputed_channel_metrics.csv
