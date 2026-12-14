@@ -1,0 +1,1 @@
+Source publication candidate. The full private archive contains benchmark-derived data and trained checkpoints; these are not included here. The report PDF and phase notes are historical records and may refer to files only in the complete private package. No open-source license is assigned without the owner’s approval.
