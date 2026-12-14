@@ -1,0 +1,8 @@
+# Final verification
+
+- `baseline_refit.json`: three baseline models refit for all 82 channels; all arrays and summary metrics match.
+- `audit.json`: 164 frozen checkpoints reloaded; 1,017,990 inference windows across both model families, including fallback windows. Original PyTorch scoring and fusion validation path reproduces the archived neural score arrays exactly (max absolute difference 0). All eight stored masks and 24 model/mission summary rows recomputed. 778 alert records checked for causal index ordering and bounded attribution shares. Fusion prefix invariance checked on all 82 channels.
+- `threshold_sensitivity.csv`: alternate, mathematically equivalent NumPy residual reduction changes scores by at most about 1.05e-7 on G-3, but changes 7,858 Hybrid point decisions near exact ties. With that alternative calculation the Hybrid pooled F1 is 42.03% and point FPR is 14.73%, versus frozen 40.14% and 16.49%; event recall stays 80.77%. This is an instability finding, not a new selected result. The archived scoring path is preserved, not silently retuned. Threshold robustness needs future work.
+- `unit_tests.log`: 20 tests pass.
+- `browser_test.json`: six Chromium interaction checks pass, with no JavaScript page errors. The environment blocked file:// and localhost navigation; the complete self-contained HTML was therefore loaded into the browser in memory. Normal local-file navigation was not directly tested in this environment. The screenshot is from this actual render.
+- No new mission or independent holdout data were used, so this is reproducibility and functional validation, not generalization or flight certification.
