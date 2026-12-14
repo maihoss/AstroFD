@@ -1,0 +1,4 @@
+# AstroFD — Phase 01
+Run `pip install numpy pandas`, then `python preprocess.py archive.zip processed`.
+Chronological 80/20 split of original training data per channel. Standardization fitted only on first 80%; constant features use unit scale. Test labels use inclusive endpoints; overlapping intervals are unioned. Unknown labels are -1 (T-10), not normal. Preserve original archive as provenance. No pretrained models used. NPZ arrays are independent channel streams; no cross-channel synchronization assumed. Windowing is deferred to model stage; never cross split boundaries. Training normality is assumed by benchmark convention, not independently verified. Feature semantics and physical fault causes are not established by this archive.
+Source: https://github.com/khundman/telemanom ; https://arxiv.org/abs/1802.04431
